@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GET KEY DELTA - TUANLOCMOD</title>
+  <title>GET KEY DELTA | TUANLOCMOD</title>
 
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Arial, sans-serif;
     }
 
     body {
@@ -41,30 +41,29 @@
     }
 
     .header h1 {
+      color: #1685ff;
       font-size: 32px;
       font-weight: 900;
-      color: #1685ff;
       letter-spacing: 1px;
     }
 
     .header p {
-      color: #777;
+      color: #888;
       font-size: 14px;
       margin-top: 8px;
     }
 
     .card {
-      background: #fff;
+      background: white;
       padding: 23px;
       border-radius: 18px;
-      box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+      box-shadow: 0 5px 22px rgba(0,0,0,.06);
       margin-bottom: 18px;
     }
 
     .progress-heading {
       display: flex;
       justify-content: space-between;
-      align-items: center;
       margin-bottom: 12px;
       font-size: 14px;
       font-weight: bold;
@@ -76,7 +75,6 @@
 
     .progress-track {
       height: 10px;
-      width: 100%;
       background: #e8edf3;
       border-radius: 20px;
       overflow: hidden;
@@ -85,12 +83,12 @@
     .progress-fill {
       width: 0%;
       height: 100%;
-      background: linear-gradient(90deg, #1685ff, #49c6ff);
-      border-radius: 20px;
-      transition: width 0.4s ease;
+      background: linear-gradient(90deg,#1685ff,#49c6ff);
+      transition: width .4s;
     }
 
-    .section-title {
+    .section-title,
+    .key-title {
       font-size: 18px;
       font-weight: 800;
       margin-bottom: 17px;
@@ -105,7 +103,7 @@
       border-radius: 13px;
       margin-bottom: 12px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: .2s;
     }
 
     .task:hover {
@@ -172,12 +170,6 @@
       color: #20aa65;
     }
 
-    .key-title {
-      font-size: 18px;
-      font-weight: 800;
-      margin-bottom: 15px;
-    }
-
     .link-label {
       font-size: 13px;
       font-weight: bold;
@@ -212,18 +204,13 @@
       font-size: 15px;
       font-weight: 800;
       cursor: not-allowed;
-      transition: 0.25s;
+      transition: .25s;
     }
 
     .unlock-button.ready {
-      background: linear-gradient(90deg, #1685ff, #36baff);
+      background: linear-gradient(90deg,#1685ff,#36baff);
       cursor: pointer;
-      box-shadow: 0 5px 15px rgba(22,133,255,0.2);
-    }
-
-    .unlock-button.ready:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 7px 20px rgba(22,133,255,0.3);
+      box-shadow: 0 5px 15px rgba(22,133,255,.2);
     }
 
     .backup-area {
@@ -291,7 +278,7 @@
       margin-top: 25px;
     }
 
-    @media (max-width: 420px) {
+    @media(max-width:420px) {
       .header h1 {
         font-size: 27px;
       }
@@ -304,6 +291,7 @@
 </head>
 
 <body>
+
   <main class="container">
 
     <header class="header">
@@ -312,6 +300,7 @@
       <p>Complete the tasks below to unlock your key.</p>
     </header>
 
+    <!-- TIẾN TRÌNH -->
     <section class="card">
       <div class="progress-heading">
         <span>TIẾN TRÌNH NHIỆM VỤ</span>
@@ -323,11 +312,13 @@
       </div>
     </section>
 
+    <!-- NHIỆM VỤ -->
     <section class="card">
       <h2 class="section-title">Nhiệm vụ cần hoàn thành</h2>
 
       <div class="task" id="discordTask"
            onclick="startTask('discord')">
+
         <div class="task-icon discord-icon">✈</div>
 
         <div class="task-info">
@@ -343,6 +334,7 @@
 
       <div class="task" id="tiktokTask"
            onclick="startTask('tiktok')">
+
         <div class="task-icon tiktok-icon">♪</div>
 
         <div class="task-info">
@@ -357,16 +349,18 @@
       </div>
     </section>
 
+    <!-- MỞ KHÓA KEY -->
     <section class="card">
+
       <h2 class="key-title">🔑 Mở khóa KEY</h2>
 
       <div class="link-label">LINK CHÍNH</div>
 
       <a class="main-link"
-         href="https://layma.net/wCpPP7lS8"
+         href="https://yeumoney.com/3ZMSXa7KT"
          target="_blank"
          rel="noopener noreferrer">
-        https://layma.net/wCpPP7lS8
+        https://yeumoney.com/3ZMSXa7KT
       </a>
 
       <button class="unlock-button"
@@ -397,8 +391,9 @@
 
       <p class="note">
         Hoàn thành các nhiệm vụ để mở khóa link chính.<br>
-        TUANLOCMOD không xác minh việc tham gia hoặc theo dõi thực tế.
+        Hệ thống tự xác nhận theo thời gian, không kiểm tra việc tham gia thực tế.
       </p>
+
     </section>
 
     <footer>
@@ -411,14 +406,13 @@
     // LINK NHIỆM VỤ
     const taskLinks = {
       discord: "https://discord.gg/HuQj36hxhE",
-
       tiktok: "https://www.tiktok.com/@khanh.2062013?is_from_webapp=1&sender_device=pc"
     };
 
     // LINK KEY CHÍNH
-    const mainKeyLink = "https://layma.net/wCpPP7lS8";
+    const mainKeyLink = "https://yeumoney.com/3ZMSXa7KT";
 
-    // TRẠNG THÁI NHIỆM VỤ
+    // TRẠNG THÁI
     const completedTasks = {
       discord: false,
       tiktok: false
@@ -431,19 +425,16 @@
 
     let mainCountdownStarted = false;
 
-    // CẬP NHẬT THANH TIẾN TRÌNH
+    // CẬP NHẬT TIẾN TRÌNH
     function updateProgress() {
       const completed = Object.values(completedTasks)
         .filter(Boolean).length;
 
-      const total = 2;
-      const percent = (completed / total) * 100;
-
       document.getElementById("progressText").textContent =
-        completed + " / " + total;
+        completed + " / 2";
 
       document.getElementById("progressFill").style.width =
-        percent + "%";
+        (completed / 2 * 100) + "%";
 
       const button = document.getElementById("unlockButton");
 
@@ -454,20 +445,25 @@
       }
     }
 
-    // MỞ LINK NHIỆM VỤ VÀ TỰ ĐỘNG XÁC NHẬN SAU 3 GIÂY
+    // MỞ LINK VÀ TỰ ĐỘNG XÁC NHẬN SAU 3 GIÂY
     function startTask(name) {
       if (completedTasks[name] || taskTimers[name]) {
         return;
       }
 
-      // Mở trang nhiệm vụ ngay khi nhấn
+      // Mở link nhiệm vụ ngay khi nhấn
       window.open(taskLinks[name], "_blank", "noopener");
 
       taskTimers[name] = true;
 
-      const status = document.getElementById(name + "Status");
-      const task = document.getElementById(name + "Task");
-      const arrow = document.getElementById(name + "Arrow");
+      const status =
+        document.getElementById(name + "Status");
+
+      const task =
+        document.getElementById(name + "Task");
+
+      const arrow =
+        document.getElementById(name + "Arrow");
 
       let seconds = 3;
 
@@ -493,7 +489,7 @@
       }, 1000);
     }
 
-    // ĐẾM NGƯỢC 3 GIÂY RỒI CHUYỂN LINK CHÍNH
+    // ĐẾM NGƯỢC VÀ CHUYỂN ĐẾN LINK CHÍNH
     function startMainCountdown() {
       const completed = Object.values(completedTasks)
         .filter(Boolean).length;
@@ -504,19 +500,28 @@
 
       mainCountdownStarted = true;
 
-      const button = document.getElementById("unlockButton");
-      const box = document.getElementById("countdownBox");
-      const number = document.getElementById("countdownNumber");
-      const message = document.getElementById("countdownMessage");
+      const button =
+        document.getElementById("unlockButton");
+
+      const box =
+        document.getElementById("countdownBox");
+
+      const number =
+        document.getElementById("countdownNumber");
+
+      const message =
+        document.getElementById("countdownMessage");
 
       button.disabled = true;
       button.textContent = "ĐANG CHUẨN BỊ...";
+
       box.style.display = "block";
 
       let seconds = 3;
       number.textContent = seconds;
 
-      message.textContent = "Đang chuyển đến link chính...";
+      message.textContent =
+        "Đang chuyển đến link chính...";
 
       const timer = setInterval(function() {
         seconds--;
@@ -527,7 +532,9 @@
           clearInterval(timer);
 
           number.textContent = "✓";
-          message.textContent = "ĐANG CHUYỂN ĐẾN LINK CHÍNH...";
+
+          message.textContent =
+            "ĐANG CHUYỂN ĐẾN LINK CHÍNH...";
 
           setTimeout(function() {
             window.location.href = mainKeyLink;
@@ -536,5 +543,6 @@
       }, 1000);
     }
   </script>
+
 </body>
 </html>
