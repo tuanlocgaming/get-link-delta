@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GET KEY DELTA - tuanlocmod</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f0f5;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 35px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.header h1 {
+    font-size: 27px;
+    font-weight: 900;
+    color: #222;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: #888;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.progress-area {
+    margin-bottom: 22px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #777;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #dcdbe2;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #3985ff, #65b4ff);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.task-box {
+    background: white;
+    border-radius: 17px;
+    padding: 8px 17px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.task:last-child {
+    border-bottom: none;
+}
+
+.task-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 21px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.discord {
+    background: #5865f2;
+}
+
+.tiktok {
+    background: #111;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-name {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.task-status {
+    font-size: 11px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.task-action {
+    border: none;
+    background: #edf3ff;
+    color: #3985ff;
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.task-action.done {
+    background: #e4f8eb;
+    color: #20a35a;
+}
+
+.section-title {
+    color: #888;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 25px 0 12px;
+}
+
+.key-button {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 11px;
+    transition: .2s;
+}
+
+.primary {
+    background: #3985ff;
+    color: white;
+}
+
+.secondary {
+    background: #e0e0e6;
+    color: #777;
+}
+
+.key-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.key-button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+.guides {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.guides a {
+    display: block;
+    color: #3985ff;
+    text-decoration: none;
+    font-size: 13px;
+    margin: 10px;
+}
+
+.footer {
+    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+    margin-top: 28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img src="delta.png" class="logo"
+             alt="Delta Logo"
+             onerror="this.style.display='none'">
+
+        <h1>GET KEY DELTA</h1>
+        <p>Complete the tasks below to unlock your key</p>
+    </div>
+
+    <div class="progress-area">
+        <div class="progress-info">
+            <span>TIẾN ĐỘ NHIỆM VỤ</span>
+            <span id="progressText">0 / 2</span>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div class="task-box">
+
+        <div class="task">
+            <div class="task-icon discord">D</div>
+
+            <div class="task-content">
+                <div class="task-name">Tham gia Discord</div>
+                <div class="task-status" id="discordStatus">
+                    Chưa hoàn thành
+                </div>
+            </div>
+
+            <button class="task-action"
+                    id="discordButton"
+                    onclick="openTask('discord')">›</button>
+        </div>
+
+        <div class="task">
+            <div class="task-icon tiktok">♪</div>
+
+            <div class="task-content">
+                <div class="task-name">Follow TikTok</div>
+                <div class="task-status" id="tiktokStatus">
+                    Chưa hoàn thành
+                </div>
+            </div>
+
+            <button class="task-action"
+                    id="tiktokButton"
+                    onclick="openTask('tiktok')">›</button>
+        </div>
+
+    </div>
+
+    <div class="section-title">MỞ KHOÁ KEY</div>
+
+    <button class="key-button primary"
+            id="mainKeyButton"
+            onclick="unlockMain()" disabled>
+        🔒 Mở khoá Link Chính
+    </button>
+
+    <button class="key-button secondary"
+            id="backupKeyButton"
+            onclick="unlockBackup()" disabled>
+        🔒 Link phụ
+    </button>
+
+    <div class="guides">
+        <a href="#" onclick="showGuide('main'); return false;">
+            ▶ Hướng dẫn link chính
+        </a>
+
+        <a href="#" onclick="showGuide('backup'); return false;">
+            ▶ Hướng dẫn link phụ
+        </a>
+    </div>
+
+    <div class="footer">
+        GET KEY DELTA · TUANLOCMOD
+    </div>
+
+</div>
+
+<script>
+const taskLinks = {
+    discord: "https://discord.gg/HuQj36hxhE",
+
+    tiktok: "https://www.tiktok.com/@khanh.2062013?is_from_webapp=1&sender_device=pc"
+};
+
+// Link GET KEY chính
+const mainKeyLink = "https://layma.net/E5jPEBBsW";
+
+// Chưa có link phụ
+const backupKeyLink = "";
+
+const completedTasks = {
+    discord: false,
+    tiktok: false
+};
+
+function openTask(name) {
+    const link = taskLinks[name];
+
+    if (!link) return;
+
+    window.open(link, "_blank");
+
+    const completed = confirm(
+        "Bạn đã hoàn thành nhiệm vụ này chưa?"
+    );
+
+    if (completed) {
+        completedTasks[name] = true;
+        updateProgress();
+    }
+}
+
+function updateProgress() {
+    const total = 2;
+
+    const completed = Object.values(completedTasks)
+        .filter(Boolean).length;
+
+    const percent = (completed / total) * 100;
+
+    document.getElementById("progressText").innerText =
+        completed + " / " + total;
+
+    document.getElementById("progressFill").style.width =
+        percent + "%";
+
+    ["discord", "tiktok"].forEach(name => {
+        const status = document.getElementById(name + "Status");
+        const button = document.getElementById(name + "Button");
+
+        if (completedTasks[name]) {
+            status.innerText = "Đã xác nhận hoàn thành";
+            status.style.color = "#20a35a";
+            button.innerText = "✓";
+            button.classList.add("done");
+        }
+    });
+
+    const allDone = completed === total;
+
+    const mainButton = document.getElementById("mainKeyButton");
+    const backupButton = document.getElementById("backupKeyButton");
+
+    mainButton.disabled = !allDone;
+    backupButton.disabled = !allDone || !backupKeyLink;
+
+    mainButton.innerText = allDone
+        ? "🔓 Mở khoá Link Chính"
+        : "🔒 Mở khoá Link Chính";
+
+    backupButton.innerText = allDone && backupKeyLink
+        ? "🔓 Link phụ"
+        : "🔒 Link phụ";
+}
+
+function unlockMain() {
+    if (Object.values(completedTasks).every(Boolean)) {
+        window.location.href = mainKeyLink;
+    }
+}
+
+function unlockBackup() {
+    if (
+        Object.values(completedTasks).every(Boolean) &&
+        backupKeyLink
+    ) {
+        window.location.href = backupKeyLink;
+    }
+}
+
+function showGuide(type) {
+    if (type === "main") {
+        alert("Hoàn thành các nhiệm vụ rồi nhấn Mở khoá Link Chính.");
+    } else {
+        alert("Link phụ hiện chưa được thiết lập.");
+    }
+}
+</script>
+
+</body>
+</html>
