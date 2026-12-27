@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GET KEY DELTA - tuanlocmod</title>
+<title>GET KEY DELTA - TUANLOCMOD</title>
 
 <style>
 * {
@@ -14,176 +14,199 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f1f0f5;
-    color: #222;
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    padding: 35px 15px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf3ff, #f7faff);
+    color: #26364a;
+    padding: 25px 15px;
 }
 
 .container {
     width: 100%;
-    max-width: 430px;
+    max-width: 490px;
+    margin: 30px auto;
 }
 
 .header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 
 .logo {
-    width: 85px;
-    height: 85px;
+    width: 105px;
+    height: 105px;
     object-fit: contain;
     margin-bottom: 12px;
+    filter: drop-shadow(0 8px 15px #3985ff30);
 }
 
 .header h1 {
-    font-size: 27px;
+    color: #267cff;
+    font-size: 29px;
     font-weight: 900;
-    color: #222;
     letter-spacing: 1px;
 }
 
 .header p {
-    color: #888;
-    margin-top: 8px;
+    color: #78889c;
     font-size: 13px;
+    margin-top: 8px;
 }
 
-.progress-area {
-    margin-bottom: 22px;
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 22px;
+    margin-bottom: 17px;
+    box-shadow: 0 10px 35px #3475bd12;
+    border: 1px solid #e8f0fb;
+}
+
+.section-title {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 17px;
 }
 
 .progress-info {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
     font-size: 13px;
     font-weight: bold;
-    color: #777;
+    margin-bottom: 10px;
 }
 
-.progress-bar {
-    width: 100%;
-    height: 9px;
-    background: #dcdbe2;
+.progress-track {
+    height: 11px;
+    background: #e9eef6;
     border-radius: 20px;
     overflow: hidden;
 }
 
 .progress-fill {
-    height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #3985ff, #65b4ff);
+    height: 100%;
+    background: linear-gradient(90deg, #2683ff, #58c4ff);
     border-radius: 20px;
     transition: width .4s ease;
-}
-
-.task-box {
-    background: white;
-    border-radius: 17px;
-    padding: 8px 17px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.04);
 }
 
 .task {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 17px 0;
-    border-bottom: 1px solid #eee;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f7faff;
+    border: 1px solid #edf2fa;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 12px;
 }
 
-.task:last-child {
-    border-bottom: none;
+.task-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
 }
 
 .task-icon {
-    width: 43px;
-    height: 43px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
     display: flex;
-    justify-content: center;
     align-items: center;
-    color: white;
+    justify-content: center;
+    background: #e6f1ff;
     font-size: 21px;
-    font-weight: bold;
-    flex-shrink: 0;
-}
-
-.discord {
-    background: #5865f2;
-}
-
-.tiktok {
-    background: #111;
-}
-
-.task-content {
-    flex: 1;
 }
 
 .task-name {
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 900;
 }
 
 .task-status {
     font-size: 11px;
-    color: #999;
+    color: #8a99ab;
     margin-top: 5px;
 }
 
-.task-action {
+.task-button {
     border: none;
-    background: #edf3ff;
-    color: #3985ff;
-    width: 35px;
-    height: 35px;
     border-radius: 10px;
-    font-size: 21px;
-    cursor: pointer;
-}
-
-.task-action.done {
-    background: #e4f8eb;
-    color: #20a35a;
-}
-
-.section-title {
-    color: #888;
-    font-size: 12px;
+    background: #2782ff;
+    color: white;
+    padding: 10px 13px;
     font-weight: bold;
-    margin: 25px 0 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.task-button.done {
+    background: #19b879;
+}
+
+.key-heading {
+    font-size: 20px;
+    font-weight: 900;
+    color: #267cff;
+    margin-bottom: 16px;
+}
+
+.key-link-card {
+    background: #f8faff;
+    border: 1px solid #e6eef9;
+    padding: 16px;
+    border-radius: 15px;
+    margin-bottom: 14px;
+}
+
+.key-link-title {
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 11px;
+    color: #3985ff;
+}
+
+.key-link-address {
+    background: #edf3fb;
+    color: #34465d;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-bottom: 13px;
+}
+
+.key-link-address a {
+    color: #267cff;
+    text-decoration: none;
+    font-weight: bold;
 }
 
 .key-button {
     width: 100%;
     border: none;
-    padding: 16px;
     border-radius: 12px;
+    padding: 14px;
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 900;
     cursor: pointer;
-    margin-bottom: 11px;
     transition: .2s;
 }
 
-.primary {
-    background: #3985ff;
+.main-button {
     color: white;
+    background: linear-gradient(90deg, #247aff, #48b4ff);
 }
 
-.secondary {
-    background: #e0e0e6;
-    color: #777;
+.backup-button {
+    color: white;
+    background: #8998aa;
 }
 
 .key-button:disabled {
-    opacity: .5;
+    opacity: .48;
     cursor: not-allowed;
 }
 
@@ -192,24 +215,48 @@ body {
     filter: brightness(1.05);
 }
 
-.guides {
+.countdown {
+    display: none;
     text-align: center;
-    margin-top: 22px;
+    padding: 13px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #eaf4ff;
+    color: #267cff;
+    font-weight: 900;
+    font-size: 14px;
 }
 
-.guides a {
-    display: block;
-    color: #3985ff;
-    text-decoration: none;
-    font-size: 13px;
-    margin: 10px;
+.note {
+    color: #8997a8;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 13px;
 }
 
 .footer {
     text-align: center;
-    color: #aaa;
-    font-size: 11px;
-    margin-top: 28px;
+    color: #91a0b2;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+@media(max-width: 400px) {
+    .card {
+        padding: 17px;
+    }
+
+    .task {
+        padding: 11px;
+    }
+
+    .task-button {
+        padding: 9px;
+        font-size: 11px;
+    }
 }
 </style>
 </head>
@@ -218,87 +265,116 @@ body {
 
 <div class="container">
 
-    <div class="header">
-        <img src="delta.png" class="logo"
-             alt="Delta Logo"
-             onerror="this.style.display='none'">
-
+    <header class="header">
+        <img src="delta.png" class="logo" alt="Delta Logo">
         <h1>GET KEY DELTA</h1>
-        <p>Complete the tasks below to unlock your key</p>
-    </div>
+        <p>Complete the tasks below to unlock your key.</p>
+    </header>
 
-    <div class="progress-area">
+    <!-- PROGRESS -->
+    <section class="card">
+        <div class="section-title">NHIỆM VỤ CỦA BẠN</div>
+
         <div class="progress-info">
-            <span>TIẾN ĐỘ NHIỆM VỤ</span>
-            <span id="progressText">0 / 2</span>
+            <span>Tiến trình</span>
+            <span id="progressText">0/2</span>
         </div>
 
-        <div class="progress-bar">
+        <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
         </div>
-    </div>
 
-    <div class="task-box">
-
+        <!-- DISCORD -->
         <div class="task">
-            <div class="task-icon discord">D</div>
-
-            <div class="task-content">
-                <div class="task-name">Tham gia Discord</div>
-                <div class="task-status" id="discordStatus">
-                    Chưa hoàn thành
+            <div class="task-info">
+                <div class="task-icon">💬</div>
+                <div>
+                    <div class="task-name">Tham gia Discord</div>
+                    <div class="task-status" id="discordStatus">
+                        Chưa hoàn thành
+                    </div>
                 </div>
             </div>
 
-            <button class="task-action"
-                    id="discordButton"
-                    onclick="openTask('discord')">›</button>
+            <button class="task-button" id="discordButton"
+                    onclick="openTask('discord')">
+                Tham gia
+            </button>
         </div>
 
+        <!-- TIKTOK -->
         <div class="task">
-            <div class="task-icon tiktok">♪</div>
-
-            <div class="task-content">
-                <div class="task-name">Follow TikTok</div>
-                <div class="task-status" id="tiktokStatus">
-                    Chưa hoàn thành
+            <div class="task-info">
+                <div class="task-icon">🎵</div>
+                <div>
+                    <div class="task-name">Theo dõi TikTok</div>
+                    <div class="task-status" id="tiktokStatus">
+                        Chưa hoàn thành
+                    </div>
                 </div>
             </div>
 
-            <button class="task-action"
-                    id="tiktokButton"
-                    onclick="openTask('tiktok')">›</button>
+            <button class="task-button" id="tiktokButton"
+                    onclick="openTask('tiktok')">
+                Theo dõi
+            </button>
+        </div>
+    </section>
+
+    <!-- GET KEY -->
+    <section class="card">
+
+        <div class="key-heading">🔑 GET KEY</div>
+
+        <!-- LINK CHÍNH HIỆN TRƯỚC -->
+        <div class="key-link-card">
+            <div class="key-link-title">🔑 LINK CHÍNH</div>
+
+            <div class="key-link-address">
+                <a href="https://layma.net/wCpPP7lS8"
+                   target="_blank"
+                   rel="noopener">
+                    https://layma.net/wCpPP7lS8
+                </a>
+            </div>
+
+            <button class="key-button main-button"
+                    id="mainKeyButton"
+                    onclick="countdownAndOpen(mainKeyLink)"
+                    disabled>
+                🔒 Mở khoá Link Chính
+            </button>
         </div>
 
-    </div>
+        <!-- LINK PHỤ -->
+        <div class="key-link-card">
+            <div class="key-link-title">🔗 LINK PHỤ</div>
 
-    <div class="section-title">MỞ KHOÁ KEY</div>
+            <div class="key-link-address">
+                Chưa cập nhật link phụ
+            </div>
 
-    <button class="key-button primary"
-            id="mainKeyButton"
-            onclick="unlockMain()" disabled>
-        🔒 Mở khoá Link Chính
-    </button>
+            <button class="key-button backup-button"
+                    id="backupKeyButton"
+                    disabled>
+                🔒 Link phụ
+            </button>
+        </div>
 
-    <button class="key-button secondary"
-            id="backupKeyButton"
-            onclick="unlockBackup()" disabled>
-        🔒 Link phụ
-    </button>
+        <div class="countdown" id="countdown">
+            Vui lòng chờ 5 giây...
+        </div>
 
-    <div class="guides">
-        <a href="#" onclick="showGuide('main'); return false;">
-            ▶ Hướng dẫn link chính
-        </a>
+        <p class="note">
+            Hoàn thành cả hai nhiệm vụ để mở khóa nút lấy key.
+            Link chính luôn được hiển thị bên trên.
+        </p>
 
-        <a href="#" onclick="showGuide('backup'); return false;">
-            ▶ Hướng dẫn link phụ
-        </a>
-    </div>
+    </section>
 
-    <div class="footer">
-        GET KEY DELTA · TUANLOCMOD
-    </div>
+    <footer class="footer">
+        TUANLOCMOD
+    </footer>
 
 </div>
 
@@ -309,98 +385,108 @@ const taskLinks = {
     tiktok: "https://www.tiktok.com/@khanh.2062013?is_from_webapp=1&sender_device=pc"
 };
 
-// Link GET KEY chính
-const mainKeyLink = "https://layma.net/E5jPEBBsW";
+const mainKeyLink = "https://layma.net/wCpPP7lS8";
 
-// Chưa có link phụ
-const backupKeyLink = "";
-
-const completedTasks = {
+let completedTasks = {
     discord: false,
     tiktok: false
 };
 
 function openTask(name) {
-    const link = taskLinks[name];
 
-    if (!link) return;
+    if (completedTasks[name]) return;
 
-    window.open(link, "_blank");
+    window.open(taskLinks[name], "_blank", "noopener");
 
-    const completed = confirm(
-        "Bạn đã hoàn thành nhiệm vụ này chưa?"
+    const confirmTask = confirm(
+        "Bạn đã thực hiện nhiệm vụ " +
+        name.toUpperCase() +
+        " chưa?"
     );
 
-    if (completed) {
+    if (confirmTask) {
         completedTasks[name] = true;
         updateProgress();
     }
 }
 
 function updateProgress() {
-    const total = 2;
 
-    const completed = Object.values(completedTasks)
-        .filter(Boolean).length;
+    let completed = 0;
 
-    const percent = (completed / total) * 100;
+    if (completedTasks.discord) completed++;
+    if (completedTasks.tiktok) completed++;
+
+    const percent = completed / 2 * 100;
 
     document.getElementById("progressText").innerText =
-        completed + " / " + total;
+        completed + "/2";
 
     document.getElementById("progressFill").style.width =
         percent + "%";
 
-    ["discord", "tiktok"].forEach(name => {
-        const status = document.getElementById(name + "Status");
-        const button = document.getElementById(name + "Button");
+    if (completedTasks.discord) {
+        document.getElementById("discordStatus").innerText =
+            "Đã xác nhận hoàn thành";
 
-        if (completedTasks[name]) {
-            status.innerText = "Đã xác nhận hoàn thành";
-            status.style.color = "#20a35a";
-            button.innerText = "✓";
-            button.classList.add("done");
+        document.getElementById("discordButton").innerText =
+            "✓ Hoàn thành";
+
+        document.getElementById("discordButton").classList.add("done");
+    }
+
+    if (completedTasks.tiktok) {
+        document.getElementById("tiktokStatus").innerText =
+            "Đã xác nhận hoàn thành";
+
+        document.getElementById("tiktokButton").innerText =
+            "✓ Hoàn thành";
+
+        document.getElementById("tiktokButton").classList.add("done");
+    }
+
+    if (completed === 2) {
+        const mainButton = document.getElementById("mainKeyButton");
+
+        mainButton.disabled = false;
+        mainButton.innerText = "🔓 Mở khoá Link Chính";
+    }
+}
+
+function countdownAndOpen(link) {
+
+    if (!completedTasks.discord || !completedTasks.tiktok) {
+        alert("Bạn cần hoàn thành cả 2 nhiệm vụ trước!");
+        return;
+    }
+
+    const button = document.getElementById("mainKeyButton");
+    const countdown = document.getElementById("countdown");
+
+    button.disabled = true;
+    countdown.style.display = "block";
+
+    let seconds = 5;
+
+    countdown.innerText =
+        "Đang mở khóa link chính sau " + seconds + " giây...";
+
+    const timer = setInterval(function() {
+
+        seconds--;
+
+        if (seconds > 0) {
+            countdown.innerText =
+                "Đang mở khóa link chính sau " + seconds + " giây...";
+        } else {
+            clearInterval(timer);
+
+            countdown.innerText = "Đang chuyển đến link chính...";
+
+            window.location.href = link;
         }
-    });
 
-    const allDone = completed === total;
-
-    const mainButton = document.getElementById("mainKeyButton");
-    const backupButton = document.getElementById("backupKeyButton");
-
-    mainButton.disabled = !allDone;
-    backupButton.disabled = !allDone || !backupKeyLink;
-
-    mainButton.innerText = allDone
-        ? "🔓 Mở khoá Link Chính"
-        : "🔒 Mở khoá Link Chính";
-
-    backupButton.innerText = allDone && backupKeyLink
-        ? "🔓 Link phụ"
-        : "🔒 Link phụ";
-}
-
-function unlockMain() {
-    if (Object.values(completedTasks).every(Boolean)) {
-        window.location.href = mainKeyLink;
-    }
-}
-
-function unlockBackup() {
-    if (
-        Object.values(completedTasks).every(Boolean) &&
-        backupKeyLink
-    ) {
-        window.location.href = backupKeyLink;
-    }
-}
-
-function showGuide(type) {
-    if (type === "main") {
-        alert("Hoàn thành các nhiệm vụ rồi nhấn Mở khoá Link Chính.");
-    } else {
-        alert("Link phụ hiện chưa được thiết lập.");
-    }
+    }, 1000);
 }
 </script>
 
